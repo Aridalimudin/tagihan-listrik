@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', monospace;
+
+  /* Default Light Mode Colors */
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #4f46e5;
+  --accent-dim: #e0e7ff;
+  --danger: #ef4444;
+  --ok: #10b981;
+
+  --radial-color: rgba(79, 70, 229, 0.05);
+  --dot-color: rgba(79, 70, 229, 0.08);
+  --shadow-glow: rgba(79, 70, 229, 0.15);
+}
+
+.dark {
+  /* Dark Mode Colors */
+  --background: #0b0f19;
+  --surface: #111827;
+  --surface-2: #1f2937;
+  --foreground: #f9fafb;
+  --muted: #9ca3af;
+  --border: #2d3748;
+  --accent: #818cf8;
+  --accent-dim: #312e81;
+  --danger: #f87171;
+  --ok: #34d399;
+
+  --radial-color: rgba(129, 140, 248, 0.07);
+  --dot-color: rgba(129, 140, 248, 0.1);
+  --shadow-glow: rgba(129, 140, 248, 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background:
+    radial-gradient(ellipse 900px 500px at 50% -10%, var(--radial-color), transparent),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.meter-digits {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 12px var(--shadow-glow);
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
